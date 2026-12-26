@@ -1,7 +1,7 @@
 """社團活動公告整理器（Streamlit 入口）。
 
 本機：  streamlit run app.py
-雲端：  Main file path 填 `Midterm Mini-Project/app.py`
+雲端：  Main file path 填 `Midterm-Mini-Project/app.py`
 """
 import os
 from pathlib import Path

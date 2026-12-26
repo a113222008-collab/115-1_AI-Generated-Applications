@@ -3,8 +3,8 @@
 期中個人小專題（第 8 週）。把社團群組裡雜亂的活動公告，整理成「我要做什麼、何時截止、還缺什麼資訊」。
 
 - **App 網址（Streamlit Community Cloud）**：`<<部署後填入>>`
-- **雲端驗收日期／結果**：`<<未測，部署並實測後填入>>`
-- **部署設定**：Repo `a113222008-collab/115-1_AI-Generated-Applications`、分支 `main`、Main file path `Midterm Mini-Project/app.py`、Python `<<實際選的版本>>`
+- **雲端驗收日期／結果**：2026-12-27，可正常運作（加入相對時間規則前的版本）
+- **部署設定**：Repo `a113222008-collab/115-1_AI-Generated-Applications`、分支 `main`、Main file path `Midterm-Mini-Project/app.py`、Python `3.14`
 
 ## 1. 使用者與問題
 
@@ -35,7 +35,7 @@
 ## 4. 安裝與啟動（本機）
 
 ```bash
-cd "Midterm Mini-Project"
+cd Midterm-Mini-Project
 python3.14 -m venv .venv          # 專案自己的虛擬環境，不與系統 Python 混用
 source .venv/bin/activate         # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -73,10 +73,10 @@ streamlit run app.py
 |---|---|---|
 | 空白／6001 字不請求 | 離線腳本通過 | `test_offline.py`，只證明輸入檢查 |
 | 失敗分流（未完成／拒答／非結構化結果／例外／欄位不符） | 離線腳本通過 | 使用**假回應**，不是模型成果 |
-| 正常公告真實呼叫 | `<<未測>>` | 填：日期、模型、請求數、input、output、逐欄核對 |
-| 資訊不足真實呼叫 | `<<未測>>` | 同上 |
-| 雲端部署與真實呼叫 | `<<未測>>` | 填：網址、日期、入口、請求數 |
-| 缺金鑰行為 | `<<未測>>` | 移除金鑰後重啟，應在請求前停止 |
+| 正常公告真實呼叫 | 通過 | 2026-12-27，gpt-5.4-mini，1 次請求。input：`sample_data/normal.txt`；output：五欄皆有結果。逐欄核對：活動、時間地點、待辦、截止時間與原文一致；名額 25 人未呈現（無對應欄位） |
+| 資訊不足真實呼叫 | 部分通過 | 2026-12-27，gpt-5.4-mini，1 次請求。input：`sample_data/incomplete.txt`；缺漏有列出、未補造日期地點，但原文的「下週」未呈現在時間欄。之後已在 `INSTRUCTIONS` 加入相對時間規則，**修改後尚未重測** |
+| 雲端部署與真實呼叫 | 通過 | 2026-12-27，Streamlit Community Cloud，左側開啟 API 後送出上述兩個範例，共 2 次請求（加入相對時間規則前的版本） |
+| 缺金鑰行為 | 通過（雲端） | 2026-12-27，尚未設定 Secrets 時顯示「找不到 OPENAI_API_KEY」，0 次請求 |
 
 詳細紀錄見 `第08週_課堂簡化版_專題設計與驗收紀錄.md`。
 
