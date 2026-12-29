@@ -1,0 +1,8 @@
+#!/bin/sh
+blocked=$(git -c core.quotepath=false diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)(\.env|secrets\.toml)$')
+if [ -n "$blocked" ]; then
+  echo "已阻止 commit，以下檔案含有金鑰，不可提交："
+  echo "$blocked"
+  echo "請執行 git restore --staged <檔名>"
+  exit 1
+fi
